@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Proveedor extends Model
+{
+    protected $table = 'proveedors';
+
+    protected $fillable = [
+        'nombre',
+        'ruc',
+        'telefono',
+        'correo',
+        'direccion',
+    ];
+
+    public function productos()
+    {
+        return $this->hasMany(Producto::class);
+    }
+}
